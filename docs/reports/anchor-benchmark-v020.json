@@ -1,0 +1,148 @@
+{
+  "protocol": "md-outline-github-readme-permalinks-v1",
+  "engine": "90920939e8b6e8ab7f22c289fbadff59bc7d3fa6",
+  "comparison": "Exact, case-sensitive within-file fragment multiset intersection. Exclude empty fragments.",
+  "primary": {
+    "documents": [
+      {
+        "repository": "pandas-dev/pandas",
+        "commit": "2f8a5c46573458a94accaaed8f533b53b49bf4d3",
+        "path": "README.md",
+        "source_blob": "9c759350971e68ffd2d8b26e1b49b832a475ddf0",
+        "source_url": "https://github.com/pandas-dev/pandas/blob/2f8a5c46573458a94accaaed8f533b53b49bf4d3/README.md",
+        "rendered_fragments_sha256": "cb7c49e451d2257bbecbc1df6739692de84df35e8b0708b55cf4f2d14deff1fe",
+        "rendered_headings": 13,
+        "addressable": 13,
+        "empty_reference_fragments": 0,
+        "emitted": 13,
+        "matched": 13,
+        "unresolved": [],
+        "omitted": []
+      },
+      {
+        "repository": "numpy/numpy",
+        "commit": "41eca088616efe2a4030b299397602f395ddf566",
+        "path": "README.md",
+        "source_blob": "ccf71a21a3abc4a0f1cd9d0a37cd50bc38a5f9f6",
+        "source_url": "https://github.com/numpy/numpy/blob/41eca088616efe2a4030b299397602f395ddf566/README.md",
+        "rendered_fragments_sha256": "df994c48ab5a0def727ed7c59ff772b146549d69ee50677a5350d575a9b78e46",
+        "rendered_headings": 3,
+        "addressable": 2,
+        "empty_reference_fragments": 1,
+        "emitted": 0,
+        "matched": 0,
+        "unresolved": [],
+        "omitted": [
+          "code-of-conduct",
+          "call-for-contributions"
+        ]
+      },
+      {
+        "repository": "psf/requests",
+        "commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+        "path": "README.md",
+        "source_blob": "4e5c44555c02f127cd0cca2efa8b22716c78ee23",
+        "source_url": "https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/README.md",
+        "rendered_fragments_sha256": "182fda41d61c58e3640787ba384e197b7819225fe9bc963dce960d6d21bccbf0",
+        "rendered_headings": 4,
+        "addressable": 4,
+        "empty_reference_fragments": 0,
+        "emitted": 4,
+        "matched": 4,
+        "unresolved": [],
+        "omitted": []
+      },
+      {
+        "repository": "akfamily/akshare",
+        "commit": "4b9270c778d5c88a046dd33aaaf2eed866bd5c04",
+        "path": "README.md",
+        "source_blob": "275cfb1e0bc9303783a14b29b872234fe3c7fdf2",
+        "source_url": "https://github.com/akfamily/akshare/blob/4b9270c778d5c88a046dd33aaaf2eed866bd5c04/README.md",
+        "rendered_fragments_sha256": "3de329caf283045099efa80d15618a45291e198d438eacf363d9930bbdc779f0",
+        "rendered_headings": 18,
+        "addressable": 18,
+        "empty_reference_fragments": 0,
+        "emitted": 18,
+        "matched": 18,
+        "unresolved": [],
+        "omitted": []
+      },
+      {
+        "repository": "github/markup",
+        "commit": "8ea04e1d97aac7007563e4d31edd42fb376cf620",
+        "path": "README.md",
+        "source_blob": "14cacfa7d311a6219b2ef367e3c255d01bafb337",
+        "source_url": "https://github.com/github/markup/blob/8ea04e1d97aac7007563e4d31edd42fb376cf620/README.md",
+        "rendered_fragments_sha256": "a8c74bc43b76ad73287bd70edc00fd30ad5778d489c081ae1cd10ab28f0df808",
+        "rendered_headings": 6,
+        "addressable": 6,
+        "empty_reference_fragments": 0,
+        "emitted": 0,
+        "matched": 0,
+        "unresolved": [],
+        "omitted": [
+          "github-markup",
+          "markups",
+          "installation",
+          "usage",
+          "local-development",
+          "contributing"
+        ]
+      },
+      {
+        "repository": "rust-lang/rust",
+        "commit": "852931e6d0b2fc1b2f3f353f1f004b77cc02409f",
+        "path": "README.md",
+        "source_blob": "ed35016eb3a238614741e5922a06b9bf83f9780e",
+        "source_url": "https://github.com/rust-lang/rust/blob/852931e6d0b2fc1b2f3f353f1f004b77cc02409f/README.md",
+        "rendered_fragments_sha256": "2dde54bcda5749eb79662bab16d9c263f2471c1c59391da54f6e6ba848b9d998",
+        "rendered_headings": 7,
+        "addressable": 7,
+        "empty_reference_fragments": 0,
+        "emitted": 7,
+        "matched": 7,
+        "unresolved": [],
+        "omitted": []
+      }
+    ],
+    "pooled": {
+      "rendered_headings": 51,
+      "empty_reference_fragments": 1,
+      "addressable": 50,
+      "emitted": 42,
+      "matched": 42,
+      "precision": 1.0,
+      "coverage": 0.84
+    }
+  },
+  "application_case": {
+    "document": {
+      "repository": "decaywood/XueQiuSuperSpider",
+      "commit": "07aaf4fc905640913eadedbcb8c46d699c8d92b0",
+      "path": "README.md",
+      "source_blob": "c9379d7bf4ca028f5bcc408dff0cbe575767007b",
+      "source_url": "https://github.com/decaywood/XueQiuSuperSpider/blob/07aaf4fc905640913eadedbcb8c46d699c8d92b0/README.md",
+      "rendered_fragments_sha256": "16d802e9d76ce5552015d2b910718c6bafe35df95d8e3c4e71d539429d08d789",
+      "rendered_headings": 8,
+      "addressable": 8,
+      "empty_reference_fragments": 0,
+      "emitted": 8,
+      "matched": 7,
+      "unresolved": [
+        "license-a-hrefhttpsgithubcomdecaywoodxueqiusuperspiderblobmasterlicenseimg-srchttpsimgshieldsiobadgelicense-mit-greensvgstyleflata"
+      ],
+      "omitted": [
+        "license-"
+      ]
+    },
+    "summary": {
+      "rendered_headings": 8,
+      "empty_reference_fragments": 0,
+      "addressable": 8,
+      "emitted": 8,
+      "matched": 7,
+      "precision": 0.875,
+      "coverage": 0.875
+    }
+  }
+}

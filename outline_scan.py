@@ -24,11 +24,17 @@ def unfenced_lines(lines):
         yield index, line
 
 
-def headings(lines, max_depth=6):
-    """Yield (level, text) pairs from top-level ATX headings."""
-    for _, line in unfenced_lines(lines):
+def headings_with_lines(lines, max_depth=6):
+    """Yield (line number, level, text) for each top-level ATX heading."""
+    for index, line in unfenced_lines(lines):
         heading = HEADING.match(line)
         if heading and len(heading[1]) <= max_depth:
             text = TRAILING_HASHES.sub("", heading[2]).strip(" \t")
             if text:
-                yield len(heading[1]), text
+                yield index + 1, len(heading[1]), text
+
+
+def headings(lines, max_depth=6):
+    """Yield (level, text) pairs from top-level ATX headings."""
+    for _, level, text in headings_with_lines(lines, max_depth):
+        yield level, text

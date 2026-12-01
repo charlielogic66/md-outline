@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "md-outline"
-version = "0.2.0"
-description = "Generate, update, and check linked Markdown tables of contents"
+version = "0.3.0"
+description = "Maintain Markdown tables of contents and check heading links across revisions"
 readme = "README.md"
 requires-python = ">=3.8"
 dependencies = []
@@ -14,4 +14,4 @@ dependencies = []
 md-outline = "md_outline:main"
 
 [tool.setuptools]
-py-modules = ["md_outline", "outline_scan", "outline_toc", "outline_update"]
+py-modules = ["md_outline", "outline_compare", "outline_slug_table", "outline_scan", "outline_toc", "outline_update"]

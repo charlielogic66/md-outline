@@ -5,6 +5,7 @@
 - [Preview before editing](#preview-before-editing)
 - [Update existing documents](#update-existing-documents)
 - [Catch a stale link in CI](#catch-a-stale-link-in-ci)
+- [Compare two revisions](#compare-two-revisions)
 - [Heading support](#heading-support)
 
 <!-- md-outline:end -->
@@ -49,6 +50,12 @@ md-outline --check README.md docs/workflow.md
 | 0 | All checked tables are current. |
 | 1 | At least one table needs an update. The proposed diff is on standard output. |
 | 2 | A file, marker pair or command-line option needs attention. Diagnostics are on standard error. |
+
+## Compare two revisions
+
+`md-outline --compare BEFORE.md AFTER.md` reports added and removed heading fragments with source line numbers. You can pipe one version from `git show` by passing `-` as that input. Add `--json` to get structured results. The command checks every supported heading level because a filtered-out heading can still affect the suffix of a later duplicate.
+
+Exit 1 means a previously generated heading fragment is missing. New fragments and a changed label on a surviving fragment are reported for review and do not by themselves fail the check. Exit 2 indicates an input or usage error. A manual HTML anchor may keep an old URL working. Compare the rendered page when a heading has one.
 
 ## Heading support
 

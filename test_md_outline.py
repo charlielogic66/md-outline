@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 import tempfile
@@ -73,6 +74,21 @@ class OutlineTests(unittest.TestCase):
             for path in files:
                 self.assertIn(str(path), result.stderr)
             self.assertIn("[Map](#map)", result.stdout)
+
+    def test_compare_subcommand_reports_old_line_and_rejects_double_stdin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            after = Path(directory, "guide.md")
+            after.write_text("# Guide\n## Install\n", encoding="utf-8")
+            old = "# Guide\n\n## Setup\n"
+            result = run("--compare", "-", str(after), "--json", stdin=old)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            data = json.loads(result.stdout)
+            self.assertEqual(data["removed"][0]["fragment"], "setup")
+            self.assertEqual(data["removed"][0]["line"], 3)
+            self.assertEqual(data["added"][0]["fragment"], "install")
+            self.assertEqual(run("--compare", str(after), str(after)).returncode, 0)
+            self.assertEqual(run("--compare", "-", "-").returncode, 2)
+            self.assertEqual(run("--compare", str(after), str(after), "--min-depth", "2").returncode, 2)
 
     def test_bad_depth(self):
         result = run("--max-depth", "7")

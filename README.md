@@ -6,6 +6,7 @@ Keep a Markdown table of contents in sync with the document it describes. When a
 
 - [Try it](#try-it)
 - [Keep a table up to date](#keep-a-table-up-to-date)
+- [Review heading links before merging](#review-heading-links-before-merging)
 - [Use it in a pipeline](#use-it-in-a-pipeline)
 - [Development](#development)
 
@@ -43,6 +44,16 @@ md-outline --check README.md
 ```
 
 Try renaming a section and running the second command again. The diff shows both the old link and its replacement. The check exits with status 1 until the document is updated. You can pass several files in a single check.
+
+## Review heading links before merging
+
+A regenerated table can pass its check even when a bookmark to an old heading no longer works. Compare the base revision of a document with your working copy to see which heading fragments disappeared:
+
+```sh
+git show origin/main:README.md | md-outline --compare - README.md
+```
+
+Use `--json` to collect the findings in a build. A removed fragment produces exit code 1. Additions alone pass. The [worked example (中文)](docs/articles/when-a-heading-link-disappears.md) follows a real edit in this repository. The [compatibility report](docs/reports/heading-anchors.md) compares generated fragments with the headings GitHub rendered in public READMEs, including a Chinese-language Xueqiu project.
 
 ## Use it in a pipeline
 
