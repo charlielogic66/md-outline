@@ -41,6 +41,39 @@ class OutlineTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "")
 
+    def test_managed_round_trip_including_heading_rename(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory, "Guide.md")
+            source.write_bytes(
+                b"\xef\xbb\xbf# Title\r\n<!-- md-outline:start -->\r\n<!-- md-outline:end -->\r\n## Setup\r\n"
+            )
+            stale = source.read_bytes()
+            result = run("--check", str(source))
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("+", result.stdout)
+            self.assertEqual(source.read_bytes(), stale)
+            self.assertEqual(run("--update", str(source)).returncode, 0)
+            updated = source.read_bytes()
+            self.assertIn(b"- [Setup](#setup)\r\n", updated)
+            self.assertTrue(updated.startswith(b"\xef\xbb\xbf"))
+            self.assertEqual(run("--check", str(source)).returncode, 0)
+            source.write_bytes(updated.replace(b"## Setup", b"## Install"))
+            result = run("--check", str(source))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("+- [Install](#install)", result.stdout)
+            self.assertIn("-- [Setup](#setup)", result.stdout)
+
+    def test_check_reports_multiple_files_and_invalid_markers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            files = [Path(directory, name) for name in ("first.md", "second.md")]
+            files[0].write_text("# No markers", encoding="utf-8")
+            files[1].write_text("<!-- md-outline:start -->\n<!-- md-outline:end -->\n## Map\n", encoding="utf-8")
+            result = run("--check", *(str(path) for path in files))
+            self.assertEqual(result.returncode, 2, result.stderr)
+            for path in files:
+                self.assertIn(str(path), result.stderr)
+            self.assertIn("[Map](#map)", result.stdout)
+
     def test_bad_depth(self):
         result = run("--max-depth", "7")
         self.assertNotEqual(result.returncode, 0)
